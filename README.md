@@ -47,7 +47,7 @@ Check that it works:
 
 ```bash
 openclaw infer web search --query "best espresso grinder" --json
-openclaw infer web fetch --url https://www.g2.com/products/haproxy/reviews --json
+openclaw infer web fetch --url "https://www.etsy.com/search?q=desk+lamp" --json
 ```
 
 Requires OpenClaw 2026.9.1 or later.

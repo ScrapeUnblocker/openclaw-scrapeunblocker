@@ -1,6 +1,6 @@
 {
   "name": "openclaw-scrapeunblocker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Web search and page reading for OpenClaw: Google results and any public page as clean Markdown, through the ScrapeUnblocker API.",
   "license": "MIT",
   "type": "module",

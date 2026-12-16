@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { ApiResponse } from "../src/client.js";
-import { executeFetch, targetProblem, type PageFn } from "../src/fetch-provider.js";
+import { executeFetch, targetProblem, wantedUrl, type PageFn } from "../src/fetch-provider.js";
 import { markdownToText } from "../src/markdown.js";
 
 const config = (webFetch: Record<string, unknown> = {}, webSearch: Record<string, unknown> = {}) =>
@@ -56,6 +56,14 @@ test("private addresses and other schemes are never sent", async () => {
     await assert.rejects(executeFetch(config({ apiKey: "k" }), { url: bad }, {}, async () => assert.fail("sent")));
   }
   assert.equal(targetProblem(url), undefined);
+});
+
+test("a block page's address is turned back into the page that was asked for", () => {
+  const blocked = (path: string) => `https://www.walmart.com/blocked?url=${Buffer.from(path).toString("base64")}&uuid=1`;
+  assert.equal(wantedUrl(blocked("/search?q=lamp")), "https://www.walmart.com/search?q=lamp");
+  for (const same of ["https://www.walmart.com/ip/1", "https://example.com/blocked?url=L2E=", blocked("//evil.example/x")]) {
+    assert.equal(wantedUrl(same), same);
+  }
 });
 
 test("text mode drops the markup and keeps code", () => {

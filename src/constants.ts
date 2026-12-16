@@ -2,7 +2,7 @@ export const PLUGIN_ID = "scrapeunblocker";
 export const PROVIDER_ID = "scrapeunblocker";
 export const PROVIDER_LABEL = "ScrapeUnblocker";
 // Kept equal to package.json by test/manifest.test.ts.
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 export const API_BASE_URL = "https://api.scrapeunblocker.com";
 // The second name is the one our SDKs and MCP server read.

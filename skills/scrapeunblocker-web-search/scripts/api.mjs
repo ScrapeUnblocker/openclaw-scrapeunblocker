@@ -1,6 +1,6 @@
 // Shared by search.mjs and read.mjs. No dependencies: Node's own fetch and argument parser.
 const API = "https://api.scrapeunblocker.com";
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const SIGNUP =
   "https://www.scrapeunblocker.com/?utm_source=openclaw&utm_medium=integration&utm_campaign=openclaw-skill";
 

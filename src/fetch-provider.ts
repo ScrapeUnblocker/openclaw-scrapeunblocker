@@ -36,6 +36,21 @@ export function targetProblem(value: string): string | undefined {
   return undefined;
 }
 
+/**
+ * The page the user asked for, when OpenClaw passes on the address of a block page instead.
+ * Walmart redirects a visitor it refuses to /blocked?url=<base64 of the path>, and OpenClaw can
+ * hand the provider the address after redirects.
+ */
+export function wantedUrl(value: string): string {
+  const url = URL.parse(value);
+  const encoded = url?.searchParams.get("url");
+  if (!url || !encoded || url.pathname !== "/blocked" || !/(?:^|\.)walmart\.(?:com|ca)$/.test(url.hostname)) {
+    return value;
+  }
+  const path = Buffer.from(encoded, "base64").toString("utf8");
+  return /^\/[^/\\]/.test(path) || path === "/" ? new URL(path, url.origin).href : value;
+}
+
 function positive(...candidates: unknown[]): number | undefined {
   return candidates.find(
     (value): value is number => typeof value === "number" && Number.isFinite(value) && value > 0,
@@ -55,7 +70,7 @@ export async function executeFetch(
   fetchPage: PageFn = getPage,
 ): Promise<Record<string, unknown>> {
   const { signal, sourceMaxChars } = context;
-  const url = typeof args.url === "string" ? args.url.trim() : "";
+  const url = wantedUrl(typeof args.url === "string" ? args.url.trim() : "");
   const problem = targetProblem(url);
   if (problem) throw new Error(problem);
   const apiKey = resolveApiKey(config, "webFetch");

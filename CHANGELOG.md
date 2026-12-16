@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- `web_fetch` reads the page you asked for when Walmart redirects OpenClaw to its block page.
+
 ## 0.1.0
 
 First release.

@@ -1,7 +1,7 @@
 ---
 name: scrapeunblocker-web-search
 description: "Search Google and read any public web page as clean Markdown or structured JSON. Use when the user needs current information from the web, sources with links, results from a certain country, language or date range, the content of a URL, or when web_fetch or curl returns 403, 429, a captcha page or an empty JavaScript page."
-version: 0.1.0
+version: 0.1.1
 metadata:
   openclaw:
     emoji: "🔎"
