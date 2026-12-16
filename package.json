@@ -60,7 +60,8 @@
       "./dist/index.js"
     ],
     "install": {
-      "npmSpec": "openclaw-scrapeunblocker",
+      "clawhubSpec": "clawhub:@scrapeunblocker/openclaw-scrapeunblocker",
+      "defaultChoice": "clawhub",
       "minHostVersion": ">=2026.9.1"
     },
     "compat": {
