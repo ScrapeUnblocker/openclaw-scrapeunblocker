@@ -1,0 +1,94 @@
+{
+  "id": "scrapeunblocker",
+  "name": "ScrapeUnblocker",
+  "description": "Web search and page reading: Google results and any public page as clean Markdown.",
+  "categories": ["web"],
+  "activation": {
+    "onStartup": false
+  },
+  "setup": {
+    "providers": [
+      {
+        "id": "scrapeunblocker",
+        "envVars": ["SCRAPEUNBLOCKER_API_KEY", "SCRAPEUNBLOCKER_KEY"]
+      }
+    ]
+  },
+  "contracts": {
+    "webSearchProviders": ["scrapeunblocker"],
+    "webFetchProviders": ["scrapeunblocker"]
+  },
+  "uiHints": {
+    "webSearch.apiKey": {
+      "label": "ScrapeUnblocker API key",
+      "help": "Used for search and for reading pages (fallback: SCRAPEUNBLOCKER_API_KEY env var).",
+      "sensitive": true,
+      "placeholder": "your-api-key"
+    },
+    "webSearch.country": {
+      "label": "Search country",
+      "help": "Two-letter country code to search from when a call does not name one, e.g. US or DE."
+    },
+    "webSearch.language": {
+      "label": "Search language",
+      "help": "Language code for results when a call does not name one, e.g. en or de."
+    },
+    "webSearch.fullUrls": {
+      "label": "Wait for every result's page URL",
+      "help": "On by default. Off: a result may carry its site's home page instead of the page Google found."
+    },
+    "webFetch.apiKey": {
+      "label": "ScrapeUnblocker API key (pages)",
+      "help": "Optional: a separate key for reading pages. Empty uses the search key.",
+      "sensitive": true,
+      "placeholder": "your-api-key"
+    },
+    "webFetch.country": {
+      "label": "Page country",
+      "help": "Two-letter country code to load pages from, e.g. US or DE. Empty means any country."
+    },
+    "webFetch.mainContentOnly": {
+      "label": "Main content only",
+      "help": "On by default: leaves out navigation, header, footer and sidebars. Off returns the whole page."
+    },
+    "webFetch.timeoutSeconds": {
+      "label": "Page timeout (seconds)",
+      "help": "How long one page may take. Default 120."
+    }
+  },
+  "configGroups": [
+    { "id": "web-search", "title": "Web search", "order": 10, "properties": ["webSearch"] },
+    { "id": "web-fetch", "title": "Web fetch", "order": 20, "properties": ["webFetch"] }
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "webSearch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "apiKey": { "type": ["string", "object"] },
+          "country": { "type": "string", "pattern": "^[A-Za-z]{2}$" },
+          "language": { "type": "string" },
+          "fullUrls": { "type": "boolean" }
+        }
+      },
+      "webFetch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "apiKey": { "type": ["string", "object"] },
+          "country": { "type": "string", "pattern": "^[A-Za-z]{2}$" },
+          "mainContentOnly": { "type": "boolean" },
+          "timeoutSeconds": { "type": "number", "minimum": 10, "maximum": 300 }
+        }
+      }
+    }
+  },
+  "recommendedPrompts": [
+    "Search the web for this week's news on a topic and give me the sources.",
+    "Read this page and summarise it: <url>",
+    "Compare prices for a product across a few shops, with links."
+  ]
+}

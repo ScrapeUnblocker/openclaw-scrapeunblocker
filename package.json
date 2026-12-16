@@ -1,0 +1,75 @@
+{
+  "name": "openclaw-scrapeunblocker",
+  "version": "0.1.0",
+  "description": "Web search and page reading for OpenClaw: Google results and any public page as clean Markdown, through the ScrapeUnblocker API.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://github.com/ScrapeUnblocker/openclaw-scrapeunblocker#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ScrapeUnblocker/openclaw-scrapeunblocker.git"
+  },
+  "bugs": "https://github.com/ScrapeUnblocker/openclaw-scrapeunblocker/issues",
+  "author": "ScrapeUnblocker <info@scrapeunblocker.com> (https://www.scrapeunblocker.com)",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "web-search",
+    "web-fetch",
+    "google-search",
+    "serp",
+    "markdown",
+    "web-scraping",
+    "scrapeunblocker"
+  ],
+  "files": [
+    "dist",
+    "assets",
+    "openclaw.plugin.json",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true});fs.rmSync('.test-build',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test \".test-build/test/**/*.test.js\" \"test/**/*.test.mjs\"",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "openclaw": "2026.12.13",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "install": {
+      "npmSpec": "openclaw-scrapeunblocker",
+      "minHostVersion": ">=2026.9.1"
+    },
+    "compat": {
+      "pluginApi": ">=2026.9.1",
+      "minGatewayVersion": "2026.9.1"
+    },
+    "build": {
+      "openclawVersion": "2026.12.13",
+      "pluginSdkVersion": "2026.12.13"
+    }
+  }
+}
