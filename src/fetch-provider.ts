@@ -152,7 +152,6 @@ export function createScrapeUnblockerWebFetchProvider(): WebFetchProvider {
     placeholder: "your-api-key",
     signupUrl: SIGNUP_URL,
     docsUrl: DOCS_URL,
-    autoDetectOrder: 75,
     ...credentialFields("webFetch"),
     createTool: ({ config }) => ({
       description: "Read a web page as Markdown or text through ScrapeUnblocker.",
